@@ -1,0 +1,134 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ABREMEEEEEEEEEEEEEEEEEEEEEEEEEEE</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+ <audio id="bg-music" autoplay loop>
+    <source src="w/Sabor a Mí.mp3" type="audio/mpeg">
+  
+  </audio>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 ingresa la Contraseña</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 09 septiembre 2025 </h3>
+    <h4>💌 Amor mio </h4>
+    <p>
+      Mi amor me siento tan afortunado de tenerte ami lado, doy gracias ami Dios todo poderoso por haberme dado una chica hermosa, detallista, perfecta en todos los aspectos
+      te amo demasiado con todo mi ser y al quiero q sepas q cada dia te amo mucho mas aun que no seamos perfectos y tengamos problemas quiero q sepas q siempre estare atu lado en las buenas y malas, estare para ti para escucharte y aconsejarte
+      aunque no sea el mejor novio quiero hacerte la mujer mas feliz ese es mi objetivo en esta vida tu eres mi luz en esta basta obscuridad, mi motor para cada dia, siendo sincero si eh pensado en rendirme pero por ti y solo por ti sigo en pie me haces el hombre mas orgulloso y feliz del mundo,
+      yo no te quiero yo te amo, como lo dijo josejose en una de sus canciones porque pocos saben amar y muchos querer, eres lo mejor q m a pasado en la vida gracias por estos tres hermosos años a tu lado eres mi todo y estoy mas que seguro q duraremos hasta la eternidad, gracias por todos los buenos y malos momentos, gracias por ser mi chinita, mi coreana, mi milenitapro, mi amor, mi bebe, mi niña, mi vida,FELIZ ANIVERSARIO MI VIDAAAA!!!❤❤❤
+    </p>
+    <p>
+     
+    </p>
+    <p>
+      
+    </p>
+    <p>
+      TE AMO MUCHO MI NIÑA PRECIOSA FELIZ ANIVERSARIOOOOOOOO:3.
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '0922';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
